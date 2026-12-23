@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Tableau de bord de gestion financière personnelle de DIEMCI BUSINESS."
+  >
+  <title>DIEMCI BUSINESS — Gestion financière</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Menu principal">
+      <a class="brand" href="#accueil" aria-label="DIEMCI BUSINESS, accueil">
+        <span class="logo-placeholder" aria-hidden="true">LOGO</span>
+        <span class="brand-name">DIEMCI BUSINESS</span>
+      </a>
+
+      <nav class="navigation">
+        <a class="nav-link active" href="#accueil">Tableau de bord</a>
+        <a class="nav-link" href="#nouvelle-operation">Nouvelle opération</a>
+        <a class="nav-link" href="#historique">Historique</a>
+        <a class="nav-link" href="#capital">Capital de départ</a>
+      </nav>
+
+      <p class="sidebar-note">
+        Outil personnel de suivi financier.
+      </p>
+    </aside>
+
+    <main class="main-content" id="accueil">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Espace de gestion</p>
+          <h1>Tableau de bord</h1>
+          <p class="page-description">
+            Consulte et enregistre les opérations de ton entreprise.
+          </p>
+        </div>
+      </header>
+
+      <section class="summary-section" aria-labelledby="summary-title">
+        <h2 id="summary-title">Résumé financier</h2>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Argent disponible en FC</h3>
+            <p class="summary-value" id="balance-fc" aria-live="polite">
+              0 FC
+            </p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Argent disponible en USD</h3>
+            <p class="summary-value" id="balance-usd" aria-live="polite">
+              0 USD
+            </p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Entrées d’argent</h3>
+            <p>FC : <span id="income-fc">0</span></p>
+            <p>USD : <span id="income-usd">0</span></p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Sorties d’argent</h3>
+            <p>FC : <span id="outflow-fc">0</span></p>
+            <p>USD : <span id="outflow-usd">0</span></p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Dépenses</h3>
+            <p>FC : <span id="expenses-fc">0</span></p>
+            <p>USD : <span id="expenses-usd">0</span></p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Bénéfices</h3>
+            <p>FC : <span id="profits-fc">0</span></p>
+            <p>USD : <span id="profits-usd">0</span></p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Pertes</h3>
+            <p>FC : <span id="losses-fc">0</span></p>
+            <p>USD : <span id="losses-usd">0</span></p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Intérêts</h3>
+            <p>FC : <span id="interest-fc">0</span></p>
+            <p>USD : <span id="interest-usd">0</span></p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Solde restant</h3>
+            <p>FC : <span id="remaining-fc">0</span></p>
+            <p>USD : <span id="remaining-usd">0</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="capital" aria-labelledby="capital-title">
+        <h2 id="capital-title">Capital de départ</h2>
+        <p class="section-description">
+          Indique le montant de départ pour chaque devise.
+        </p>
+
+        <form id="capital-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="starting-capital-fc">Capital de départ en FC</label>
+              <input
+                type="number"
+                id="starting-capital-fc"
+                name="startingCapitalFc"
+                min="0"
+                step="any"
+                placeholder="Ex. 500000"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="starting-capital-usd">Capital de départ en USD</label>
+              <input
+                type="number"
+                id="starting-capital-usd"
+                name="startingCapitalUsd"
+                min="0"
+                step="any"
+                placeholder="Ex. 100"
+              >
+            </div>
+          </div>
+
+          <button type="submit">Enregistrer le capital</button>
+        </form>
+      </section>
+
+      <section
+        class="panel"
+        id="nouvelle-operation"
+        aria-labelledby="operation-title"
+      >
+        <h2 id="operation-title">Nouvelle opération</h2>
+        <p class="section-description">
+          Choisis le type d’opération et indique son montant et sa devise.
+        </p>
+
+        <form id="operation-form">
+          <input type="hidden" id="operation-id" name="operationId">
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="operation-type">Type d’opération</label>
+              <select id="operation-type" name="type" required>
+                <option value="">Choisir un type</option>
+                <option value="entree">Entrée d’argent</option>
+                <option value="sortie">Sortie d’argent</option>
+                <option value="depense">Dépense</option>
+                <option value="benefice">Bénéfice</option>
+                <option value="perte">Perte</option>
+                <option value="interet">Intérêt</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="operation-currency">Devise</label>
+              <select id="operation-currency" name="currency" required>
+                <option value="">Choisir une devise</option>
+                <option value="FC">FC</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="operation-amount">Montant</label>
+              <input
+                type="number"
+                id="operation-amount"
+                name="amount"
+                min="0.01"
+                step="any"
+                placeholder="Ex. 25000"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="operation-date">Date</label>
+              <input
+                type="date"
+                id="operation-date"
+                name="date"
+                required
+              >
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="operation-description">Description</label>
+              <input
+                type="text"
+                id="operation-description"
+                name="description"
+                maxlength="150"
+                placeholder="Ex. Vente de marchandises"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-operation-button">
+              Enregistrer l’opération
+            </button>
+            <button
+              type="button"
+              id="cancel-edit-button"
+              hidden
+            >
+              Annuler la modification
+            </button>
+          </div>
+
+          <p class="form-message" id="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel" id="historique" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="history-title">Historique des opérations</h2>
+            <p class="section-description">
+              Tes opérations enregistrées apparaîtront dans ce tableau.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+                <th scope="col">Montant</th>
+                <th scope="col">Devise</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="operations-list">
+              <tr id="empty-history-row">
+                <td colspan="6">Aucune opération enregistrée pour le moment.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>
+          DIEMCI BUSINESS — Outil de gestion et de suivi uniquement.
+          Aucun paiement ni transfert d’argent n’est effectué.
+        </p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
